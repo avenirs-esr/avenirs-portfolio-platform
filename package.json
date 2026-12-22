@@ -1,0 +1,30 @@
+{
+  "name": "avenirs-portfolio-platform",
+  "version": "1.0.0",
+  "description": "Avenirs portfolio platform service",
+  "main": "index.js",
+  "scripts": {
+    "test": "exit 0",
+    "prepare": "husky"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/avenirs-esr/avenirs-portfolio-platform.git"
+  },
+  "keywords": [
+    "Avenirs-ESR",
+    "Portfolio",
+    "Platform"
+  ],
+  "author": "A. Deman",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/avenirs-esr/avenirs-portfolio-platform/issues"
+  },
+  "homepage": "https://github.com/avenirs-esr/avenirs-portfolio-platform#readme",
+  "devDependencies": {
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "husky": "^9.0.11"
+  }
+}
