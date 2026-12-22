@@ -1,0 +1,143 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<!-- Tables taken over from avenirs-portfolio-back-office, with the same columns -->
+<databaseChangeLog logicalFilePath="src/main/resources/db/changelog/generated/changelog_2026-12-22__12-00-00.xml" xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="bilelbanelhaq" id="20261222120000-1-configuration">
+        <createTable tableName="configuration">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="configurationPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="key" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="scope" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="value" type="JSONB"/>
+        </createTable>
+        <addUniqueConstraint tableName="configuration" columnNames="scope, key" constraintName="uk_configuration_scope_key"/>
+    </changeSet>
+    <changeSet author="bilelbanelhaq" id="20261222120000-2-configuration-translation">
+        <createTable tableName="configuration_translation">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="configuration_translationPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="language" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="value" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="configuration_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createIndex tableName="configuration_translation" indexName="idx_configuration_translation_configuration_id">
+            <column name="configuration_id"/>
+        </createIndex>
+        <addForeignKeyConstraint baseTableName="configuration_translation" baseColumnNames="configuration_id" constraintName="fk_configuration_translation_configuration" referencedTableName="configuration" referencedColumnNames="id"/>
+    </changeSet>
+    <changeSet author="bilelbanelhaq" id="20261222120000-3-file">
+        <createTable tableName="file">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="filePK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_type" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="size" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="uri" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="uploaded_by" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="uploaded_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_restricted" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <createIndex tableName="file" indexName="idx_file_uploaded_by">
+            <column name="uploaded_by"/>
+        </createIndex>
+    </changeSet>
+    <changeSet author="bilelbanelhaq" id="20261222120000-4-cgu">
+        <createTable tableName="cgu">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="cguPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="file_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="version" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+            <column name="uploaded_at" type="TIMESTAMP WITH TIME ZONE">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addUniqueConstraint tableName="cgu" columnNames="version" constraintName="cgu_version_uk"/>
+        <!-- Not validated, as in the back-office: its first terms of use may have no row in file -->
+        <addForeignKeyConstraint baseTableName="cgu" baseColumnNames="file_id" constraintName="fk_cgu_file" referencedTableName="file" referencedColumnNames="id" validate="false"/>
+    </changeSet>
+    <changeSet author="bilelbanelhaq" id="20261222120000-5-tool">
+        <createTable tableName="tool">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="toolPK"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP WITH TIME ZONE" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="url" type="VARCHAR(2048)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="banner_id" type="UUID"/>
+            <!-- Institution of the back-office: no foreign key, it lives in another database -->
+            <column name="institution_id" type="UUID"/>
+        </createTable>
+        <createIndex tableName="tool" indexName="idx_tool_institution_id">
+            <column name="institution_id"/>
+        </createIndex>
+        <addUniqueConstraint tableName="tool" columnNames="banner_id" constraintName="uk_tool_banner_id"/>
+        <addForeignKeyConstraint baseTableName="tool" baseColumnNames="banner_id" constraintName="fk_tool_banner" referencedTableName="file" referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>
